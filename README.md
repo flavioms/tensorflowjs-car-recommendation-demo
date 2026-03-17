@@ -13,12 +13,15 @@ The application collects basic user information:
 - Age  
 - Gender  
 - Region (urban or rural)  
+- Budget Range (low, medium, high, premium)
 
 Based on these inputs, a small machine learning model suggests a **car category**:
 
 - Economy  
 - SUV  
 - Luxury  
+- Pickup Truck
+- Electric Car
 
 All predictions are executed **locally in the browser**.
 
@@ -30,19 +33,24 @@ All predictions are executed **locally in the browser**.
 - Web Workers for background processing  
 - Client-side machine learning inference  
 - Simple feature normalization (age scaling)  
+- Encoded categorical features (gender, region, budget Range)
 - Lightweight, no backend required  
 
 ---
 
 ## 🏗️ How It Works
 
-1. The user fills out a simple form  
-2. The input data is sent to a Web Worker  
-3. A TensorFlow.js model runs in the worker  
-4. The model returns a prediction  
-5. The UI displays the suggested car category  
+1. The page loads — the submit button is **disabled** and shows "Training model..."
+2. The worker trains the TensorFlow.js model in the background  
+3. The worker posts a `{ type: "ready" }` message — the button is enabled  
+4. The user fills out the form and submits  
+5. The input data is sent to the Web Worker  
+6. The worker normalizes and vectorizes the input, then runs inference  
+7. The worker posts `{ type: "prediction", label }` — the UI displays the result  
 
-This approach keeps the UI responsive and avoids blocking the main thread.
+This approach keeps the UI responsive and avoids blocking the main thread. The button state gives users clear feedback that the model is initializing.
+
+The demo uses fake dataset constants inside the worker to simulate an external data source, including centralized label definitions and one-hot encoded outputs.
 
 ---
 

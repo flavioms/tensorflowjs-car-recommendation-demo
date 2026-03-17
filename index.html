@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Car Recommendation Demo</title>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="min-h-screen bg-base-200 p-6">
+  <main class="mx-auto max-w-md">
+    <div class="card bg-base-100 shadow-xl">
+      <div class="card-body gap-4">
+        <h1 class="card-title">Car Suggestion</h1>
+
+        <form onsubmit="predictCar(); return false;" class="flex flex-col gap-4">
+          <label class="form-control w-full">
+            <span class="label-text mb-1">Age</span>
+            <input id="age" type="number" required min="18" max="100" placeholder="Age"
+              class="input input-bordered w-full" />
+          </label>
+
+          <label class="form-control w-full">
+            <span class="label-text mb-1">Gender</span>
+            <select id="gender" class="select select-bordered w-full">
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+              <option value="other">Other</option>
+            </select>
+          </label>
+
+          <label class="form-control w-full">
+            <span class="label-text mb-1">Region</span>
+            <select id="region" class="select select-bordered w-full">
+              <option value="urban">Urban</option>
+              <option value="rural">Rural</option>
+            </select>
+          </label>
+
+          <label class="form-control w-full">
+            <span class="label-text mb-1">Budget Range</span>
+            <select id="budgetRange" class="select select-bordered w-full">
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+              <option value="premium">Premium</option>
+            </select>
+          </label>
+
+          <button id="submitBtn" type="submit" disabled class="btn btn-primary w-full">Training model...</button>
+        </form>
+
+
+        <p id="result" class="text-black text-lg font-bold"></p>
+      </div>
+    </div>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+
+</html>
